@@ -42,7 +42,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
   // Google Search Console ownership (meta tag method)
-  verification: { google: "4-K8P9YysB3VtD7iu4ElQJPepNZbpIXMXfJoAIbdNXI" },
+  verification: {
+    google: ["4-K8P9YysB3VtD7iu4ElQJPepNZbpIXMXfJoAIbdNXI", "oDjm9y46nHlQS67WZ5gfiIcwd76AYitqcTm2-9qGNxI"],
+  },
 };
 
 const jsonLd = [
