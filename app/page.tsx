@@ -5,10 +5,12 @@ import SubscribePill from "@/components/SubscribePill";
 import { FAQ, INSTAGRAM, YOUTUBE, YOUTUBE_SUBSCRIBE } from "@/lib/site";
 import CountUp from "@/components/CountUp";
 import VideoRail from "@/components/VideoRail";
+import { SHEETS } from "@/lib/sheets";
 import { getVideos } from "@/lib/youtube";
 import Playground from "./Playground";
 
 const NAV = [
+  ["Sheets", "#sheets"],
   ["Lessons", "#lessons"],
   ["Learn", "#learn"],
   ["Practice", "#practice"],
@@ -144,6 +146,49 @@ export default function Home() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </section>
+
+        <section id="sheets" className="scroll-mt-16 bg-soft py-28">
+          <div className="mx-auto max-w-6xl px-4">
+            <Reveal>
+              <h2 className="display max-w-2xl text-4xl sm:text-5xl">Free practice sheets.</h2>
+              <p className="mt-4 max-w-xl text-lg text-muted">
+                Download, practice, check. Every workbook has a task list, a Practice tab with yellow cells to fill, and an Answers tab with the working formulas.
+              </p>
+            </Reveal>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {SHEETS.map((s, i) => (
+                <Reveal key={s.file} delay={i * 0.06}>
+                  <article className="flex h-full flex-col rounded-3xl bg-white p-8 ring-1 ring-black/5">
+                    <span className="w-fit rounded-full bg-brand-tint px-3 py-1 text-xs font-medium text-brand">{s.level}</span>
+                    <h3 className="mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
+                    <p className="mt-2 text-muted">{s.blurb}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Functions you will practice">
+                      {s.skills.map((f) => (
+                        <li key={f} className="rounded-md bg-soft px-2 py-1 font-mono text-xs">{f}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href={`/sheets/${s.file}`}
+                      download
+                      className={`mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-brand px-6 py-2.5 font-medium text-white hover:bg-brand-dark ${press} ${ring}`}
+                    >
+                      Download .xlsx
+                    </a>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <p className="mt-8 text-sm text-muted">
+                New sheets drop with every lesson. Follow{" "}
+                <a href={INSTAGRAM} target="_blank" rel="noopener" className="font-medium text-brand underline">@easyexcelclass</a>{" "}
+                on Instagram and{" "}
+                <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" className="font-medium text-brand underline">subscribe on YouTube</a>.
+                XLOOKUP needs Excel 2021 or Microsoft 365.
+              </p>
+            </Reveal>
           </div>
         </section>
 

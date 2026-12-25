@@ -46,7 +46,7 @@ export default function Hero() {
           transition={{ ...SPRING, delay: 0.16 }}
           className="mx-auto mt-6 max-w-xl text-balance text-xl leading-snug text-muted sm:text-2xl"
         >
-          Free video lessons on formulas, pivot tables and dashboards. Then practice them right here.
+          Hinglish mein, office waalon ke liye. 30 sec mein ek kaam ka solution: formulas, shortcuts aur interview questions.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -63,10 +63,10 @@ export default function Hero() {
             Subscribe on YouTube
           </a>
           <a
-            href="#practice"
+            href="#sheets"
             className="rounded-full px-5 py-3 text-lg font-medium text-brand transition-transform duration-100 hover:underline active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            Try the practice tool &rsaquo;
+            Free practice sheets &rsaquo;
           </a>
         </motion.div>
 
