@@ -1,5 +1,10 @@
-// Set NEXT_PUBLIC_SITE_URL in production (e.g. https://easyexcelclass.com)
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://easyexcelclass.com";
+// Base URL used for canonicals, the sitemap, robots.txt and structured data. In order of preference:
+// 1. NEXT_PUBLIC_SITE_URL, if you set it explicitly
+// 2. Vercel's production domain (your custom domain once you connect one, otherwise the *.vercel.app address)
+// 3. the live *.vercel.app address
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "https://easyexcelclass.vercel.app");
 export const SITE_NAME = "EasyExcelClass";
 export const CHANNEL_ID = "UCr3sV6znb1_c2-9dv5yNA0A";
 export const YOUTUBE = "https://www.youtube.com/@EasyExcelClass";
