@@ -12,6 +12,8 @@ export type Lesson = {
   short: string;
   /** The task in the boss's words */
   problem: string;
+  /** 2-3 sentence direct answer, written to be quoted by search and answer engines */
+  answer: string;
   formula: string;
   needs: string;
   sheet: { title: string; initial: Grid; cols: number; rows: number; widths: number[]; challenge: Challenge };
@@ -48,6 +50,7 @@ export const LESSONS: Lesson[] = [
     description: "How to count how many rows match one condition in Excel with COUNTIF. Type the formula in a live sheet, see the result and learn why it breaks.",
     short: "Count how many orders came from one region.",
     problem: "My manager asked how many orders came from the North region. I have eight orders in a list and I do not want to count them by hand.",
+    answer: 'Use COUNTIF with the range and the condition. =COUNTIF(B2:B9,"North") counts the cells in B2:B9 that equal North. It works in every version of Excel.',
     formula: '=COUNTIF(B2:B9,"North")',
     needs: "Every version of Excel",
     sheet: {
@@ -91,6 +94,7 @@ export const LESSONS: Lesson[] = [
     description: "Learn SUMIF with a live sheet: add up only the amounts that match a region. Includes how each part works and common mistakes.",
     short: "Total the sales for one region only.",
     problem: "I need the total sales for the North region, not the whole sheet.",
+    answer: 'Use SUMIF with the range to check, the condition and the range to add. =SUMIF(B2:B9,"North",C2:C9) adds the Amount values only for rows where the Region is North.',
     formula: '=SUMIF(B2:B9,"North",C2:C9)',
     needs: "Every version of Excel",
     sheet: {
@@ -135,6 +139,7 @@ export const LESSONS: Lesson[] = [
     description: "A hands-on VLOOKUP example. Find the price for a product code in a live sheet, understand each argument and fix #N/A errors.",
     short: "Look up a price from a product code.",
     problem: "I have a price list. When someone gives me a product code I need the price, without scrolling through the list.",
+    answer: 'Use VLOOKUP with FALSE for an exact match. =VLOOKUP("P104",A2:C6,3,FALSE) finds P104 in the first column of the table and returns the value from its third column, the price.',
     formula: '=VLOOKUP("P104",A2:C6,3,FALSE)',
     needs: "Every version of Excel",
     sheet: {
@@ -188,6 +193,7 @@ export const LESSONS: Lesson[] = [
     description: "Fix extra spaces and wrong capitals in a name list with TRIM and PROPER. Try it in a live sheet and learn what to do when it still looks wrong.",
     short: "Remove extra spaces and fix capital letters.",
     problem: "The names in this export have extra spaces and random capitals. I need a clean list before I mail it.",
+    answer: 'Combine TRIM and PROPER. =PROPER(TRIM(A2)) first removes extra spaces, then fixes the capital letters, so "  riya   sharma " becomes "Riya Sharma".',
     formula: "=PROPER(TRIM(A2))",
     needs: "Every version of Excel",
     sheet: {
@@ -238,6 +244,7 @@ export const LESSONS: Lesson[] = [
     description: "Learn the IF function with a pass or fail example in a live sheet. See how the test works, and fix the common mistakes.",
     short: "Show Pass or Fail from the marks.",
     problem: "Marks are in a column. I need a Result column that says Pass if the marks are 40 or more, otherwise Fail.",
+    answer: 'Use IF with a test. =IF(B2>=40,"Pass","Fail") shows Pass when the marks in B2 are 40 or more, and Fail otherwise.',
     formula: '=IF(B2>=40,"Pass","Fail")',
     needs: "Every version of Excel",
     sheet: {
@@ -276,6 +283,107 @@ export const LESSONS: Lesson[] = [
     faq: [
       ["How do I check two conditions?", 'Combine IF with AND, for example =IF(AND(B2>=40,C2>=75),"Pass","Fail") needs both conditions to be true.'],
       ["Can IF return a number instead of text?", "Yes. The true and false values can be numbers, text, or another formula."],
+    ],
+    file: { file: "EasyExcelClass-formula-basics.xlsx", label: "Formula Basics practice sheet" },
+    modified: MODIFIED,
+  },
+  {
+    slug: "vlookup-returns-na-fix",
+    nav: "VLOOKUP #N/A",
+    title: "Fix VLOOKUP returning #N/A",
+    metaTitle: "VLOOKUP Returns #N/A: Causes and Fixes",
+    description: "Why VLOOKUP shows #N/A even when the value is in the list, and how to fix it with TRIM. Try the fix in a live sheet and learn the other causes.",
+    short: "Fix the #N/A caused by a hidden space.",
+    problem: "My VLOOKUP says #N/A, but I can see the code P104 in the price list. What is wrong?",
+    answer: 'A hidden space after the code is the most common cause. The cell holds "P104 " with a trailing space, which is not the same as "P104". Wrap the lookup value in TRIM so VLOOKUP compares clean text.',
+    formula: "=VLOOKUP(TRIM(D2),A2:C6,3,FALSE)",
+    needs: "Every version of Excel",
+    sheet: {
+      title: "PriceList.xlsx",
+      initial: {
+        A1: "Code", B1: "Item", C1: "Price", D1: "Code to find", E1: "Price",
+        A2: "P101", B2: "Keyboard", C2: "450", D2: "P104 ",
+        A3: "P102", B3: "Mouse", C3: "350",
+        A4: "P103", B4: "Webcam", C4: "2499",
+        A5: "P104", B5: "Headset", C5: "1799",
+        A6: "P105", B6: "Monitor", C6: "7999",
+      },
+      cols: 5,
+      rows: 6,
+      widths: [6, 8, 6, 9, 7],
+      challenge: {
+        cell: "E2",
+        expected: 1799,
+        prompt: "D2 holds the code P104 with a hidden space after it. Find its price in E2. First try a plain VLOOKUP on D2 and see the error, then fix it.",
+        hint: "VLOOKUP cannot match \"P104 \" with a space. Clean the lookup value with TRIM before searching: VLOOKUP(TRIM(D2), ...).",
+        solution: "=VLOOKUP(TRIM(D2),A2:C6,3,FALSE)",
+      },
+    },
+    parts: [
+      ["TRIM(D2)", "Removes the hidden space from the code you are searching for."],
+      ["VLOOKUP(", "Looks for that clean code in the first column of the table."],
+      ["A2:C6", "The price list. The code must be in its first column."],
+      ["3", "Return the third column, which is Price."],
+      ["FALSE", "Exact match only."],
+    ],
+    breaks: [
+      ["Still #N/A after TRIM", "The space may be a non-breaking space copied from a website or another system. TRIM does not remove those. Replace it with SUBSTITUTE(D2,CHAR(160),\" \") first."],
+      ["#N/A because one list holds numbers and the other text", "Numbers align right and text aligns left. Convert both lists to the same type before looking up."],
+      ["#N/A because the code really is not in the table", "Check the spelling, or wrap the formula in IFERROR to show a friendly message."],
+      ["#N/A when the code is not in the first column", "VLOOKUP only searches the first column of its table. Use XLOOKUP, or INDEX and MATCH, instead."],
+    ],
+    older: "TRIM and VLOOKUP work in every Excel version. XLOOKUP in Excel 2021 and Microsoft 365 needs the same clean data.",
+    faq: [
+      ["How do I find a hidden space?", "Compare =LEN(D2) with =LEN(TRIM(D2)). If the first number is larger, there are extra spaces."],
+      ["Should I use IFERROR to hide the #N/A?", "Only after you know why it happens. IFERROR also hides real mistakes, such as a misspelt code."],
+    ],
+    file: { file: "EasyExcelClass-lookup-mastery.xlsx", label: "Lookup Mastery practice sheet" },
+    modified: MODIFIED,
+  },
+  {
+    slug: "fix-div-0-error-iferror",
+    nav: "#DIV/0! fix",
+    title: "Fix the #DIV/0! error with IFERROR",
+    metaTitle: "Fix #DIV/0! in Excel with IFERROR",
+    description: "Why Excel shows #DIV/0! and how to replace it with a clear message using IFERROR or IF. Try it in a live sheet and see the common causes.",
+    short: "Replace #DIV/0! with a clear message.",
+    problem: "My revenue per unit column shows #DIV/0! for products with no sales. I need it to say something useful.",
+    answer: "#DIV/0! means a formula is dividing by zero or by an empty cell. Wrap the division in IFERROR to show your own message instead, or use IF to check the divisor first.",
+    formula: '=IFERROR(B2/C2,"No units")',
+    needs: "Excel 2007 and later",
+    sheet: {
+      title: "Revenue.xlsx",
+      initial: {
+        A1: "Product", B1: "Revenue", C1: "Units", D1: "Per unit",
+        A2: "Headset", B2: "0", C2: "0",
+        A3: "Mouse", B3: "3500", C3: "10",
+        A4: "Webcam", B4: "12495", C4: "5",
+      },
+      cols: 4,
+      rows: 4,
+      widths: [8, 7, 6, 8],
+      challenge: {
+        cell: "D2",
+        expected: "No units",
+        prompt: "Divide revenue by units in D2 and show the text No units when it fails. Try plain B2/C2 first to see the error. Then fill D3 and D4 too.",
+        hint: "IFERROR(value, message) returns the message when the value is an error. The value here is B2/C2, and the message is the text No units in quotes.",
+        solution: '=IFERROR(B2/C2,"No units")',
+      },
+    },
+    parts: [
+      ["B2/C2", "Revenue divided by units. This is the part that fails when units is 0."],
+      ["IFERROR(", "Returns the first value, unless it is an error. Then it returns the second value."],
+      ['"No units"', "What to show instead of the error. Text always goes inside double quotes."],
+    ],
+    breaks: [
+      ["Real mistakes are hidden", 'IFERROR hides every error, including a wrong cell reference. When you only want to handle zero, use IF(C2=0,"No units",B2/C2) so other errors stay visible.'],
+      ["#DIV/0! from an empty cell", "An empty cell counts as zero in a division. Check that the units column is filled in."],
+      ["AVERAGE shows #DIV/0!", "AVERAGE of a range with no numbers divides by zero. Wrap it in IFERROR, or check COUNT first."],
+    ],
+    older: "IFERROR works in Excel 2007 and later. In older files use IF(ISERROR(B2/C2),\"No units\",B2/C2).",
+    faq: [
+      ["IFERROR or IF: which is better?", "Use IF when you only want to catch division by zero, because other errors stay visible and help you find mistakes. Use IFERROR when you just want a clean result."],
+      ["Can I show a blank instead of text?", 'Yes. Return an empty string: =IFERROR(B2/C2,""). The cell looks empty but still contains a formula.'],
     ],
     file: { file: "EasyExcelClass-formula-basics.xlsx", label: "Formula Basics practice sheet" },
     modified: MODIFIED,

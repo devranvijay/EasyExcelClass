@@ -92,7 +92,8 @@ export default async function LessonPage({ params }: Props) {
 
           <section aria-label="The answer" className="mt-6 rounded-3xl bg-ink p-6 text-white sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-light">The answer</p>
-            <pre className="mt-3 overflow-x-auto font-mono text-lg sm:text-xl"><code>{lesson.formula}</code></pre>
+            <p className="mt-3 text-lg leading-relaxed text-white/85">{lesson.answer}</p>
+            <pre className="mt-4 overflow-x-auto rounded-2xl bg-white/10 p-4 font-mono text-lg sm:text-xl"><code>{lesson.formula}</code></pre>
             <div className="mt-4"><CopyButton text={lesson.formula} /></div>
           </section>
 
