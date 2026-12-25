@@ -122,9 +122,9 @@ export default function Home() {
             <Reveal>
               <p className="mt-8 text-sm text-muted">
                 New sheets drop with every lesson. Follow on{" "}
-                <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" className="font-medium text-brand underline">YouTube</a>{" "}
+                <a href={INSTAGRAM} target="_blank" rel="noopener" className="font-medium text-brand underline">Instagram</a>{" "}
                 or{" "}
-                <a href={INSTAGRAM} target="_blank" rel="noopener" className="font-medium text-brand underline">Instagram</a>.
+                <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" className="font-medium text-brand underline">YouTube</a>.
                 XLOOKUP needs Excel 2021 or Microsoft 365.
               </p>
             </Reveal>

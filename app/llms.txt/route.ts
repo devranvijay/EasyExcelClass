@@ -26,8 +26,8 @@ export function GET() {
     `- [About](${SITE_URL}/about): who we are and how formulas are checked.`,
     "",
     "## Channels",
-    `- YouTube: ${YOUTUBE}`,
     `- Instagram: ${INSTAGRAM}`,
+    `- YouTube: ${YOUTUBE}`,
     "",
   ].join("\n");
 

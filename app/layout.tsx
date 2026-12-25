@@ -50,7 +50,7 @@ const jsonLd = [
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    sameAs: [YOUTUBE, INSTAGRAM].filter(Boolean),
+    sameAs: [INSTAGRAM, YOUTUBE].filter(Boolean),
   },
   {
     "@context": "https://schema.org",

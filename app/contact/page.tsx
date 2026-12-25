@@ -4,7 +4,7 @@ import { SocialButtons } from "@/components/SocialLinks";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const TITLE = "Contact";
-const DESCRIPTION = "Report a mistake, ask an Excel question or suggest a lesson. Reach EasyExcelClass on YouTube or Instagram.";
+const DESCRIPTION = "Report a mistake, ask an Excel question or suggest a lesson. Reach EasyExcelClass on Instagram or YouTube.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -34,7 +34,7 @@ export default function ContactPage() {
             Email: <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-brand underline">{CONTACT_EMAIL}</a>
           </p>
         )}
-        <p className="mt-6 text-muted">The fastest way is a comment on a video or a direct message on Instagram.</p>
+        <p className="mt-6 text-muted">The fastest way is a direct message on Instagram or a comment on a video.</p>
 
         <section className="mt-14 rounded-3xl bg-soft p-6 sm:p-8">
           <h2 className="text-2xl font-semibold tracking-tight">Reporting a mistake?</h2>

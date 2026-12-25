@@ -33,16 +33,11 @@ const TONES = {
   dark: "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/15",
 } as const;
 
-/** YouTube and Instagram as two identical buttons, so neither channel is favoured. */
+/** Instagram, then YouTube: two identical buttons, always in that order. */
 export function SocialButtons({ tone = "light", className = "" }: { tone?: keyof typeof TONES; className?: string }) {
   const base = `flex min-h-12 items-center gap-2.5 rounded-full px-4 text-[15px] font-medium sm:px-5 sm:text-base ${TONES[tone]} ${motion} ${ring}`;
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
-      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" className={base}>
-        <YouTubeIcon className="size-5 shrink-0 text-[#FF0000]" />
-        <span className="sm:hidden">YouTube</span>
-        <span className="hidden sm:inline">Watch on YouTube</span>
-      </a>
       {INSTAGRAM && (
         <a href={INSTAGRAM} target="_blank" rel="noopener" className={base}>
           <InstagramIcon className="size-5 shrink-0 text-[#E1306C]" />
@@ -50,6 +45,11 @@ export function SocialButtons({ tone = "light", className = "" }: { tone?: keyof
           <span className="hidden sm:inline">Follow on Instagram</span>
         </a>
       )}
+      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" className={base}>
+        <YouTubeIcon className="size-5 shrink-0 text-[#FF0000]" />
+        <span className="sm:hidden">YouTube</span>
+        <span className="hidden sm:inline">Watch on YouTube</span>
+      </a>
     </div>
   );
 }
@@ -59,14 +59,14 @@ export function SocialIconLinks({ tone = "light", className = "" }: { tone?: key
   const base = `grid size-10 place-items-center rounded-full ${TONES[tone]} ${motion} ${ring}`;
   return (
     <div className={`flex items-center gap-1.5 ${className}`}>
-      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" aria-label="YouTube channel" className={base}>
-        <YouTubeIcon className="size-5 text-[#FF0000]" />
-      </a>
       {INSTAGRAM && (
         <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram profile" className={base}>
           <InstagramIcon className="size-5 text-[#E1306C]" />
         </a>
       )}
+      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" aria-label="YouTube channel" className={base}>
+        <YouTubeIcon className="size-5 text-[#FF0000]" />
+      </a>
     </div>
   );
 }

@@ -20,7 +20,7 @@ const jsonLd = {
   "@type": "AboutPage",
   name: TITLE,
   url: `${SITE_URL}/about`,
-  mainEntity: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, sameAs: [YOUTUBE, INSTAGRAM].filter(Boolean) },
+  mainEntity: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, sameAs: [INSTAGRAM, YOUTUBE].filter(Boolean) },
 };
 
 const link = "font-medium text-brand underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -42,7 +42,7 @@ export default function AboutPage() {
             <li><Link href="/files" className={link}>Free practice files</Link>: eight Excel workbooks with tasks, a Practice tab and an Answers tab.</li>
             <li><Link href="/guides" className={link}>Guides</Link>: short written answers to common Excel questions.</li>
             <li><Link href="/shortcuts" className={link}>Shortcuts</Link>: keys for Windows and Mac side by side.</li>
-            <li>Videos and Shorts on YouTube, and updates on Instagram.</li>
+            <li>Updates on Instagram, and videos and Shorts on YouTube.</li>
           </ul>
           <p className="mt-4 text-lg text-muted">Everything is free. You do not need an account for any of it.</p>
         </section>

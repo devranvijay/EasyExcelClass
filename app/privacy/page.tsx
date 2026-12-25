@@ -17,7 +17,7 @@ const SECTIONS: [string, string][] = [
   ["What we collect", "We do not ask for your name, email or any account. We do not run advertising or analytics scripts. Our hosting provider keeps standard server logs, such as IP address, the page requested and the time, to run and secure the site."],
   ["Cookies", "This site does not set cookies of its own."],
   ["Downloads", "Practice files are ordinary files. We do not track who downloads them."],
-  ["Other services", "Video thumbnails load from Google's servers, and our video list comes from YouTube's public feed, which our server fetches without any visitor information. YouTube and Instagram links take you to those services, where their own privacy policies apply."],
+  ["Other services", "Video thumbnails load from Google's servers, and our video list comes from YouTube's public feed, which our server fetches without any visitor information. Instagram and YouTube links take you to those services, where their own privacy policies apply."],
   ["Changes", "If this changes, for example if we add analytics, we will update this page and its date before it takes effect."],
 ];
 

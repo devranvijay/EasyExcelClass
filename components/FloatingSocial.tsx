@@ -14,7 +14,7 @@ const IDLE_MS = 700;
 const SCROLL_STEP = 6;
 
 /**
- * Floating YouTube and Instagram buttons, identical in size and weight.
+ * Floating Instagram and YouTube buttons (in that order), identical in size and weight.
  * Vertical on desktop. On phones a compact pair above the tab bar that slides away while scrolling down
  * (so it never covers content you are reading) and returns on scroll up or when scrolling stops.
  */
@@ -45,10 +45,6 @@ export default function FloatingSocial() {
         hidden ? "pointer-events-none translate-y-6 opacity-0" : ""
       }`}
     >
-      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" aria-label="Watch on YouTube" className={`${base} bg-[#FF0000]`}>
-        <YouTubeIcon className="size-6" />
-        <span className={tip}>Watch on YouTube</span>
-      </a>
       {INSTAGRAM && (
         <a
           href={INSTAGRAM}
@@ -61,6 +57,10 @@ export default function FloatingSocial() {
           <span className={tip}>Follow on Instagram</span>
         </a>
       )}
+      <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener" aria-label="Watch on YouTube" className={`${base} bg-[#FF0000]`}>
+        <YouTubeIcon className="size-6" />
+        <span className={tip}>Watch on YouTube</span>
+      </a>
     </div>
   );
 }
