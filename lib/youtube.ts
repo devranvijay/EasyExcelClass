@@ -8,7 +8,6 @@ export type Video = {
   isShort: boolean;
   url: string;
   thumb: string;
-  views: number;
 };
 
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
@@ -34,7 +33,6 @@ function parseEntry(entry: string): Video | null {
     isShort: url.includes("/shorts/"),
     url,
     thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    views: Number(entry.match(/statistics views="(\d+)"/)?.[1] ?? 0),
   };
 }
 

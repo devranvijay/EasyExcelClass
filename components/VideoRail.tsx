@@ -14,7 +14,6 @@ const TABS: [Filter, string][] = [
 ];
 
 const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export default function VideoRail({ videos }: { videos: Video[] }) {
@@ -66,7 +65,7 @@ export default function VideoRail({ videos }: { videos: Video[] }) {
               </div>
               <h3 className="mt-3 line-clamp-2 font-medium leading-snug">{v.title}</h3>
               <p className="mt-1 text-sm text-muted">
-                {compact.format(v.views)} views · {date.format(new Date(v.published))}
+                {date.format(new Date(v.published))}
               </p>
             </motion.a>
           ))}

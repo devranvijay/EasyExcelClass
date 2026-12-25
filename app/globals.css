@@ -16,6 +16,18 @@ html {
   scroll-behavior: smooth;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary,
+input {
+  touch-action: manipulation;
+}
+
 body {
   background: #fff;
   color: var(--color-ink);
@@ -31,9 +43,47 @@ body {
   text-wrap: balance;
 }
 
+/* Brand pattern, drawn from the logo: a sheet grid with one selected cell and its fill handle. */
+:root {
+  --pattern-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M0 0V192M0 0H192M64 0V192M128 0V192M0 64H192M0 128H192' fill='none' stroke='%23107c41' stroke-opacity='.08'/%3E%3Crect x='64.5' y='64.5' width='63' height='63' fill='%23107c41' fill-opacity='.04' stroke='%23107c41' stroke-opacity='.22'/%3E%3Crect x='123' y='123' width='10' height='10' fill='%23107c41' fill-opacity='.3'/%3E%3C/svg%3E");
+  --pattern-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M0 0V192M0 0H192M64 0V192M128 0V192M0 64H192M0 128H192' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3Crect x='64.5' y='64.5' width='63' height='63' fill='%2334c483' fill-opacity='.08' stroke='%2334c483' stroke-opacity='.35'/%3E%3Crect x='123' y='123' width='10' height='10' fill='%2334c483' fill-opacity='.55'/%3E%3C/svg%3E");
+}
+
+.pattern-light {
+  background-image: var(--pattern-light);
+  background-size: 192px 192px;
+}
+
+.pattern-dark {
+  background-image: var(--pattern-dark);
+  background-size: 192px 192px;
+}
+
+/* Keep the text side clean: the pattern fades out toward the left (light) or toward the centre (dark). */
+.pattern-light.pattern-fade {
+  background-image: linear-gradient(90deg, #f5f5f7 0%, #f5f5f7 35%, rgb(245 245 247 / 0) 85%), var(--pattern-light);
+}
+
+.pattern-dark.pattern-fade {
+  background-image: radial-gradient(ellipse 60% 70% at 50% 50%, #1d1d1f 30%, rgb(29 29 31 / 0) 100%), var(--pattern-dark);
+}
+
+/* Brief ring when a challenge is answered correctly */
+@keyframes win-pulse {
+  from { box-shadow: 0 0 0 0 rgb(16 124 65 / 0.55); }
+  to { box-shadow: 0 0 0 12px rgb(16 124 65 / 0); }
+}
+.win-pulse {
+  background-color: var(--color-brand-tint);
+  animation: win-pulse 0.7s ease-out 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .win-pulse {
+    animation: none;
   }
 }
 
